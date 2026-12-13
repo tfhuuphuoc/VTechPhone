@@ -14,23 +14,24 @@ public class BaseTest {
 
     @BeforeEach
     public void setUp() {
-        System.out.println("⏳ Đang khởi tạo ChromeDriver...");
         WebDriverManager.chromedriver().setup();
-        
         ChromeOptions options = new ChromeOptions();
         options.addArguments("--remote-allow-origins=*");
         options.addArguments("--disable-gpu");
         options.addArguments("--no-sandbox");
         options.addArguments("--disable-dev-shm-usage");
-        // Đã bỏ --incognito vì đôi khi nó làm Chrome bản mới bị crash lúc khởi động
+        
+        // 🔥 TỰ ĐỘNG CHẠY HEADLESS KHI Ở TRÊN GITHUB
+        if (System.getenv("CI") != null) {
+            options.addArguments("--headless=new");
+            System.out.println("🤖 Đang chạy trên GitHub Actions (Headless Mode)");
+        }
         
         try {
             driver = new ChromeDriver(options);
-            System.out.println("✅ Đã mở Chrome thành công!");
         } catch (Exception e) {
             System.out.println("❌ LỖI KHỞI TẠO CHROME: " + e.getMessage());
-            e.printStackTrace();
-            throw e; // 🔥 BẮT BUỘC PHẢI CÓ DÒNG NÀY ĐỂ BÁO LỖI THẬT
+            throw e; 
         }
         
         driver.manage().window().maximize();
