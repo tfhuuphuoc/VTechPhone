@@ -147,29 +147,29 @@
 			<artifactId>gson</artifactId>
 			<version>2.10.1</version>
 		</dependency>
-                <!-- Selenium WebDriver -->
-        <dependency>
-            <groupId>org.seleniumhq.selenium</groupId>
-            <artifactId>selenium-java</artifactId>
-            <version>4.25.0</version> <!-- Nâng cấp lên bản này -->
-            <scope>test</scope>
-        </dependency>
-        <!-- WebDriverManager -->
-        <dependency>
-            <groupId>io.github.bonigarcia</groupId>
-            <artifactId>webdrivermanager</artifactId>
-            <version>5.7.0</version> <!-- Nâng lên bản mới -->
-            <scope>test</scope>
-        </dependency>
-		        <!-- Thư viện ghi log cho Selenium -->
-        <dependency>
-            <groupId>org.slf4j</groupId>
-            <artifactId>slf4j-simple</artifactId>
-            <version>2.0.9</version>
-            <scope>test</scope>
-        </dependency>
+		<!-- Selenium WebDriver -->
+		<dependency>
+			<groupId>org.seleniumhq.selenium</groupId>
+			<artifactId>selenium-java</artifactId>
+			<version>4.25.0</version> <!-- Nâng cấp lên bản này -->
+			<scope>test</scope>
+		</dependency>
+		<!-- WebDriverManager -->
+		<dependency>
+			<groupId>io.github.bonigarcia</groupId>
+			<artifactId>webdrivermanager</artifactId>
+			<version>5.8.0</version> <!-- Hoặc phiên bản mới hơn nếu có -->
+			<scope>test</scope>
+		</dependency>
+		<!-- Thư viện ghi log cho Selenium -->
+		<dependency>
+			<groupId>org.slf4j</groupId>
+			<artifactId>slf4j-simple</artifactId>
+			<version>2.0.9</version>
+			<scope>test</scope>
+		</dependency>
 	</dependencies>
-	
+
 
 	<build>
 		<finalName>VTechPhone</finalName>

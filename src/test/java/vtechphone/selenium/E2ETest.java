@@ -6,9 +6,11 @@ import org.junit.jupiter.api.Order;
 import org.junit.jupiter.api.Test;
 import org.junit.jupiter.api.TestMethodOrder;
 import org.openqa.selenium.By;
+import org.openqa.selenium.WebElement;
 import org.openqa.selenium.support.ui.ExpectedConditions;
 import org.openqa.selenium.support.ui.WebDriverWait;
 import java.time.Duration;
+import java.util.List;
 
 import vtechphone.selenium.pages.LoginPage;
 import vtechphone.selenium.pages.ProductPage;
@@ -67,6 +69,8 @@ public class E2ETest extends BaseTest {
     @Test
     @Order(3)
     public void testLogout_Success_LOG15() {
+        System.out.println("⏳ BẮT ĐẦU CHẠY TEST ĐĂNG XUẤT (LOG-15)...");
+        
         LoginPage loginPage = new LoginPage(driver);
         loginPage.navigateTo(baseUrl);
         loginPage.enterEmail("customer@gmail.com");
@@ -75,17 +79,31 @@ public class E2ETest extends BaseTest {
 
         WebDriverWait wait = new WebDriverWait(driver, Duration.ofSeconds(10));
         By btnLogout = By.cssSelector("a.btn-logout");
-        wait.until(ExpectedConditions.elementToBeClickable(btnLogout)).click();
+        
+        // Đợi đăng nhập thành công
+        wait.until(ExpectedConditions.elementToBeClickable(btnLogout));
+        
+        // 🔥 TỐI ƯU 1: Kiểm tra popup cảnh báo mật khẩu (Nếu không có sẽ bỏ qua ngay lập tức, không chờ 2s)
+        List<WebElement> popups = driver.findElements(By.xpath("//button[contains(text(), 'OK')]"));
+        if (!popups.isEmpty() && popups.get(0).isDisplayed()) {
+            popups.get(0).click();
+            System.out.println("👉 Đã tắt popup cảnh báo mật khẩu của Chrome.");
+        }
 
+        // Bấm Đăng xuất
+        driver.findElement(btnLogout).click();
+
+        // Xử lý hộp thoại confirm
         wait.until(ExpectedConditions.alertIsPresent());
-        try { Thread.sleep(1000); } catch (Exception e) {}
+        // 🔥 TỐI ƯU 2: Đã xóa bỏ dòng Thread.sleep(1000) dư thừa
         driver.switchTo().alert().accept();
 
+        // Kiểm tra xem đã quay về trang sản phẩm chưa
         wait.until(ExpectedConditions.urlContains("/shop/products"));
         Assertions.assertTrue(driver.getCurrentUrl().contains("/shop/products"));
         System.out.println("✅ TEST LOGOUT: PASS");
     }
-
+    
     @Test
     @Order(4)
     public void testProduct_CRUD_FullFlow() {
